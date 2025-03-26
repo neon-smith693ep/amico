@@ -1,5 +1,4 @@
 use cpal::traits::{HostTrait, StreamTrait};
-use hound;
 use lame::Lame;
 use rodio::{Decoder, OutputStream};
 use rodio::{DeviceTrait, Sink};
@@ -79,7 +78,7 @@ pub enum AudioRecordingError {
 
 // Since we can't use lame directly in a thread-safe context, we'll use a simpler approach
 // We'll record to a temporary WAV file and then convert it to MP3 after recording
-pub fn record_blocking(filepath: &str) -> Result<(), AudioRecordingError> {
+pub async fn record_blocking(filepath: &str) -> Result<(), AudioRecordingError> {
     // Create a temporary WAV file path
     let temp_wav_path = format!("{}.temp.wav", filepath);
 
